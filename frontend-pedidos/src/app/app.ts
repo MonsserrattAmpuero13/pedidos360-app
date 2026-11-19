@@ -1149,6 +1149,11 @@ private apiCotizacionesUrl = environment.apiUrl.replace(/\/pedidos$/, '/cotizaci
   // Evita enviar la misma cotización varias veces mientras el servidor responde
   enviandoCotizacion = false;
 
+  // Formato de correo: texto@dominio.extensión, sin espacios
+  correoValido(valor: string): boolean {
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test((valor || '').trim());
+  }
+
   enviarSolicitudCotizacion(): void {
     if (this.enviandoCotizacion) return;
     if (!this.nuevaCotizacion.cliente.trim() || !this.nuevaCotizacion.region || !this.nuevaCotizacion.comuna || !this.productoSeleccionadoParaCotizar) {
@@ -1158,6 +1163,15 @@ private apiCotizacionesUrl = environment.apiUrl.replace(/\/pedidos$/, '/cotizaci
     const cantidad = Number(this.nuevaCotizacion.cantidad);
     if (!cantidad || cantidad < 1) {
       alert('La cantidad debe ser al menos 1.');
+      return;
+    }
+    const correo = (this.nuevaCotizacion.email || '').trim();
+    if (!correo) {
+      alert('Ingresa un correo electrónico de contacto.');
+      return;
+    }
+    if (!this.correoValido(correo)) {
+      alert('Ingresa un correo electrónico válido, por ejemplo contacto@empresa.cl.');
       return;
     }
 
