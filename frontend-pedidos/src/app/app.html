@@ -173,8 +173,9 @@
         </div>
 
         <div style="margin-bottom: 10px;">
-          <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Correo Electronico:</label>
+          <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Correo Electronico (obligatorio):</label>
           <input type="email" [(ngModel)]="nuevaCotizacion.email" placeholder="contacto@minimarket.cl" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px; box-sizing: border-box;" />
+          <small *ngIf="nuevaCotizacion.email && !correoValido(nuevaCotizacion.email)" style="color: #B91C1C; font-size: 11px; display: block; margin-top: 3px;">Formato no válido. Ejemplo: contacto@empresa.cl</small>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">

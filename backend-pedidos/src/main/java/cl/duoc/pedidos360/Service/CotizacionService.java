@@ -12,9 +12,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 @Service
 public class CotizacionService {
+
+    /** Formato válido de correo: texto@dominio.extensión, sin espacios. */
+    private static final Pattern EMAIL_VALIDO =
+            Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$");
 
     /** Estados que cuentan como "cotización viva" para detectar duplicados. */
     static final List<String> ACTIVAS = List.of(Cotizacion.PENDIENTE, Cotizacion.CONTACTADO, Cotizacion.ACEPTADA);
@@ -43,6 +48,9 @@ public class CotizacionService {
 
     @Transactional
     public Cotizacion crear(Cotizacion c, String usuario) {
+        if (vacio(c.getEmail())) {
+            throw new IllegalArgumentException("El correo electrónico es obligatorio.");
+        }
         validar(c);
         normalizar(c);
         if (existeIgualActiva(c)) {
@@ -172,6 +180,9 @@ public class CotizacionService {
         }
         if (c.getCantidad() == null || c.getCantidad() < 1) {
             throw new IllegalArgumentException("La cantidad debe ser al menos 1.");
+        }
+        if (!vacio(c.getEmail()) && !EMAIL_VALIDO.matcher(c.getEmail().trim()).matches()) {
+            throw new IllegalArgumentException("El correo electrónico no tiene un formato válido (ejemplo: contacto@empresa.cl).");
         }
     }
 

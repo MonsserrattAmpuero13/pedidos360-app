@@ -98,7 +98,8 @@ public class CotizacionController {
         String courier = body != null ? body.get("courier") : null;
         Pedido pedido = guias.generarDesdeCotizacion(id, courier, UsuarioUtil.actual(usuario, auth));
         PedidoEvent evento = new PedidoEvent(
-                pedido.getId(), pedido.getTracking(), pedido.getCliente(), pedido.getDestino(), pedido.getTotal());
+                pedido.getId(), pedido.getTracking(), pedido.getCliente(), pedido.getDestino(), pedido.getTotal(),
+                service.obtener(id).getEmail());   // correo del cliente, para el aviso por email
         publisher.pedidoCreado(evento);        // Azure Service Bus
         kafkaPublisher.pedidoCreado(evento);   // Apache Kafka
         return ResponseEntity.status(HttpStatus.CREATED).body(pedido);
